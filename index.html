@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FBF3E4">
 <title>오리고미 크리스마스 산타쿠폰</title>
-<meta name="description" content="산타 할아버지가 보낸 모바일 쿠폰 11장. 길게 눌러 사진에 저장하고, 카카오톡으로 아이에게 보내 보세요.">
+<meta name="description" content="산타 할아버지가 보낸 모바일 쿠폰 11장. 아이폰·안드로이드 모두 사진앱에 저장하고 카카오톡으로 아이에게 보내 보세요.">
 <style>
   :root{
     --cream:#FBF3E4; --paper:#FFFBF3; --line:#E8D7BF; --ink:#5A3E2E; --ink-soft:#8B6E5B;
@@ -40,19 +40,31 @@
     background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);
     padding:16px 16px 12px;margin:20px 0 26px;box-shadow:0 4px 0 #EFE2CD;
   }
-  .steps h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px;color:#4B3326}
+  .steps-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .steps h2{font-size:16px;margin:0;display:flex;align-items:center;gap:8px;color:#4B3326}
   .steps h2 .ticketmark{font-size:18px}
-  ol.step{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  ol.step li{display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:600}
+  .both{
+    font-size:11.5px;font-weight:800;color:#2F5F3C;background:#D9F0DC;
+    border:1.5px solid #96C8A0;border-radius:999px;padding:2px 10px;white-space:nowrap;
+  }
+  ol.step{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  ol.step li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;font-weight:600;line-height:1.5}
   ol.step .num{
     flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;
     background:#FFE7B8;border:2px solid #E7BE72;color:#7A5311;font-weight:800;font-size:14px;
   }
   ol.step li:nth-child(2) .num{background:#FFD9D4;border-color:#EBA69C;color:#8F372E}
   ol.step li:nth-child(3) .num{background:#D9F0DC;border-color:#96C8A0;color:#2F5F3C}
+  .os{
+    display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;
+    padding:1px 8px;margin-right:4px;vertical-align:1px;white-space:nowrap;
+  }
+  .os.ios{background:#FFE7B8;border:1.5px solid #E7BE72;color:#7A5311}
+  .os.and{background:#D9F0DC;border:1.5px solid #96C8A0;color:#2F5F3C}
+  ol.step b{color:#4B3326}
   .tip{
-    margin:12px 0 2px;padding:10px 12px;border-radius:14px;background:#FFF2D9;border:1.5px dashed #E5BE77;
-    font-size:13.5px;color:#7B5A20;font-weight:600;
+    margin:13px 0 2px;padding:10px 12px;border-radius:14px;background:#FFF2D9;border:1.5px dashed #E5BE77;
+    font-size:13px;color:#7B5A20;font-weight:600;line-height:1.5;
   }
   .sect-title{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 12px}
   .sect-title h2{font-size:18px;margin:0;letter-spacing:-.01em}
@@ -64,18 +76,27 @@
   }
   .shot{border-radius:14px;overflow:hidden;background:#fff;border:1.5px solid #F0E4D1}
   .shot img{display:block;width:100%;height:auto;aspect-ratio:4/5}
-  .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding:0 2px}
-  .name{min-width:0}
+  .meta{margin-top:11px;padding:0 2px}
   .name b{display:block;font-size:15.5px;letter-spacing:-.01em;color:#4B3326}
   .name small{display:block;font-size:12px;color:var(--ink-soft);overflow-wrap:anywhere}
+  .actions{display:grid;gap:8px;margin-top:10px}
   .save{
-    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;
-    background:#E9695E;color:#FFFDF8;font-weight:800;font-size:14px;
-    border-radius:999px;padding:10px 16px;border:2px solid #B94B42;box-shadow:0 3px 0 #B94B42;
-    transition:transform .06s ease;
+    width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;
+    background:#E9695E;color:#FFFDF8;font-weight:800;font-size:15px;letter-spacing:-.01em;
+    border-radius:999px;padding:12px 16px;border:2px solid #B94B42;box-shadow:0 3px 0 #B94B42;
+    transition:transform .06s ease;cursor:pointer;font-family:inherit;
+    -webkit-appearance:none;appearance:none;
   }
   .save:active{transform:translateY(2px);box-shadow:0 1px 0 #B94B42}
-  .save svg{width:16px;height:16px;flex:0 0 auto}
+  .save svg{width:17px;height:17px;flex:0 0 auto}
+  .save[disabled]{opacity:.6}
+  .dl{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+    background:#FFF6E2;color:#6B4A32;font-weight:700;font-size:13.5px;
+    border-radius:999px;padding:9px 14px;border:1.5px solid var(--line);
+  }
+  .dl:active{transform:translateY(1px);background:#FFEFC9}
+  .dl svg{width:14px;height:14px;flex:0 0 auto}
   .note{margin:18px 4px 0;font-size:12.5px;color:var(--ink-soft);text-align:center}
   footer{margin-top:26px;padding:18px 12px 4px;text-align:center;border-top:2px dashed var(--line)}
   footer .from{font-size:13px;color:var(--ink-soft);margin:0 0 4px}
@@ -87,6 +108,38 @@
   @media (prefers-reduced-motion: no-preference){
     .card{transition:transform .18s ease}
   }
+
+  /* 풀스크린 이미지 뷰어 (공유 미지원·인앱 브라우저용) */
+  .viewer{
+    position:fixed;inset:0;z-index:1000;background:rgba(35,24,18,.96);color:#FFF8EC;
+    display:flex;flex-direction:column;
+    padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+  }
+  .viewer[hidden]{display:none}
+  .viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 8px}
+  .viewer-bar strong{font-size:15px;font-weight:800;color:#FFE7B8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .viewer-close{
+    flex:0 0 auto;background:#FFF6E2;color:#4B3326;border:0;border-radius:999px;
+    padding:8px 16px;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;
+  }
+  .viewer-hint{
+    background:#FFE7B8;color:#5A3E2E;border-radius:14px;padding:10px 12px;
+    font-size:13.5px;font-weight:700;text-align:center;line-height:1.45;margin:0 0 10px;
+  }
+  .viewer-hint b{color:#B23A30}
+  .viewer-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .viewer-stage img{
+    max-width:100%;max-height:100%;width:auto;height:auto;border-radius:14px;display:block;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);-webkit-touch-callout:default;
+  }
+  .viewer-actions{display:flex;gap:8px;padding-top:10px}
+  .viewer-actions a,.viewer-actions button{
+    flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border-radius:999px;padding:12px 10px;font-size:14.5px;font-weight:800;
+    font-family:inherit;text-decoration:none;cursor:pointer;
+  }
+  .viewer-actions a{background:#E9695E;color:#FFFDF8;border:2px solid #B94B42}
+  .viewer-actions button{background:#FFF6E2;color:#4B3326;border:2px solid #E8D7BF}
 </style>
 </head>
 <body>
@@ -99,13 +152,16 @@
   </header>
 
   <section class="steps" aria-label="사용 방법">
-    <h2><span class="ticketmark">🎟️</span> 이렇게 사용해요</h2>
+    <div class="steps-head">
+      <h2><span class="ticketmark">🎟️</span> 이렇게 사용해요</h2>
+      <span class="both">📱 아이폰 · 안드로이드 모두 가능</span>
+    </div>
     <ol class="step">
-      <li><span class="num">1</span><span>아래 쿠폰을 길게 눌러 <b>사진에 저장</b>해요</span></li>
-      <li><span class="num">2</span><span><b>카카오톡</b>으로 아이에게 보내요</span></li>
-      <li><span class="num">3</span><span>쓰고 싶을 때 아이에게 <b>이 이미지를 보여 주세요</b></span></li>
+      <li><span class="num">1</span><span><span class="os ios">아이폰</span> <b>사진앱 저장 · 카톡 공유</b> → 공유창에서 <b>'이미지 저장'</b> (또는 이미지 길게 눌러 <b>'사진에 저장'</b>)</span></li>
+      <li><span class="num">2</span><span><span class="os and">안드로이드</span> <b>이미지 다운로드</b>로 갤러리 저장, 또는 <b>사진앱 저장 · 카톡 공유</b>로 <b>카톡</b> 바로 보내기!</span></li>
+      <li><span class="num">3</span><span>겨울방학 동안 쓰고 싶을 때 아이·엄마에게 <b>보여 주거나 카카오톡으로 보내요</b></span></li>
     </ol>
-    <p class="tip">📱 아이폰에서는 쿠폰 이미지를 <b>길게 눌러 ‘사진에 저장’</b>을 탭하세요. PC·안드로이드는 <b>이미지 저장</b> 버튼을 누르면 내려받을 수 있어요.</p>
+    <p class="tip">💡 버튼을 눌렀는데 공유창 대신 쿠폰이 크게 열리면, 쿠폰 이미지를 <b>길게 눌러 ‘사진에 저장’</b>(또는 ‘이미지 저장’)을 고르거나 아래 <b>이미지 다운로드</b>를 누르세요. 네이버·카카오톡 안에서 열었을 때도 OK!</p>
   </section>
 
   <div class="sect-title">
@@ -118,96 +174,127 @@
     <article class="card">
       <div class="shot"><img src="./coupon01.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 1번 게임하기 30분"></div>
       <div class="meta">
-        <div class="name"><b>1. 게임하기 30분</b><small>쿠폰01_게임하기30분.png</small></div>
-        <a class="save" href="./coupon01.png" download="쿠폰01_게임하기30분.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+        <div class="name"><b>1. 게임하기 30분</b><small>오리고미_산타쿠폰_01.png</small></div>
+        <div class="actions">
+          <button type="button" class="save share" data-src="./coupon01.png" data-file="오리고미_산타쿠폰_01.png" data-title="오리고미 산타쿠폰 1. 게임하기 30분" data-alt="산타쿠폰 1번 게임하기 30분"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사진앱 저장 · 카톡 공유</button>
+          <a class="dl" href="./coupon01.png" download="오리고미_산타쿠폰_01.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 다운로드</a>
+        </div>
       </div>
     </article>
 
     <article class="card">
       <div class="shot"><img src="./coupon02.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 2번 아빠랑 신나게 놀기"></div>
       <div class="meta">
-        <div class="name"><b>2. 아빠랑 신나게 놀기</b><small>쿠폰02_아빠랑신나게놀기.png</small></div>
-        <a class="save" href="./coupon02.png" download="쿠폰02_아빠랑신나게놀기.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+        <div class="name"><b>2. 아빠랑 신나게 놀기</b><small>오리고미_산타쿠폰_02.png</small></div>
+        <div class="actions">
+          <button type="button" class="save share" data-src="./coupon02.png" data-file="오리고미_산타쿠폰_02.png" data-title="오리고미 산타쿠폰 2. 아빠랑 신나게 놀기" data-alt="산타쿠폰 2번 아빠랑 신나게 놀기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사진앱 저장 · 카톡 공유</button>
+          <a class="dl" href="./coupon02.png" download="오리고미_산타쿠폰_02.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 다운로드</a>
+        </div>
       </div>
     </article>
 
     <article class="card">
       <div class="shot"><img src="./coupon03.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 3번 과자 먹기"></div>
       <div class="meta">
-        <div class="name"><b>3. 과자 먹기</b><small>쿠폰03_과자먹기.png</small></div>
-        <a class="save" href="./coupon03.png" download="쿠폰03_과자먹기.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+        <div class="name"><b>3. 과자 먹기</b><small>오리고미_산타쿠폰_03.png</small></div>
+        <div class="actions">
+          <button type="button" class="save share" data-src="./coupon03.png" data-file="오리고미_산타쿠폰_03.png" data-title="오리고미 산타쿠폰 3. 과자 먹기" data-alt="산타쿠폰 3번 과자 먹기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사진앱 저장 · 카톡 공유</button>
+          <a class="dl" href="./coupon03.png" download="오리고미_산타쿠폰_03.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 다운로드</a>
+        </div>
       </div>
     </article>
 
     <article class="card">
       <div class="shot"><img src="./coupon04.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 4번 엄마랑 간식 만들기"></div>
       <div class="meta">
-        <div class="name"><b>4. 엄마랑 간식 만들기</b><small>쿠폰04_엄마랑간식만들기.png</small></div>
-        <a class="save" href="./coupon04.png" download="쿠폰04_엄마랑간식만들기.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+        <div class="name"><b>4. 엄마랑 간식 만들기</b><small>오리고미_산타쿠폰_04.png</small></div>
+        <div class="actions">
+          <button type="button" class="save share" data-src="./coupon04.png" data-file="오리고미_산타쿠폰_04.png" data-title="오리고미 산타쿠폰 4. 엄마랑 간식 만들기" data-alt="산타쿠폰 4번 엄마랑 간식 만들기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사진앱 저장 · 카톡 공유</button>
+          <a class="dl" href="./coupon04.png" download="오리고미_산타쿠폰_04.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 다운로드</a>
+        </div>
       </div>
     </article>
 
     <article class="card">
       <div class="shot"><img src="./coupon05.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 5번 30분 늦게 자기"></div>
       <div class="meta">
-        <div class="name"><b>5. 30분 늦게 자기</b><small>쿠폰05_30분늦게자기.png</small></div>
-        <a class="save" href="./coupon05.png" download="쿠폰05_30분늦게자기.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+        <div class="name"><b>5. 30분 늦게 자기</b><small>오리고미_산타쿠폰_05.png</small></div>
+        <div class="actions">
+          <button type="button" class="save share" data-src="./coupon05.png" data-file="오리고미_산타쿠폰_05.png" data-title="오리고미 산타쿠폰 5. 30분 늦게 자기" data-alt="산타쿠폰 5번 30분 늦게 자기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사진앱 저장 · 카톡 공유</button>
+          <a class="dl" href="./coupon05.png" download="오리고미_산타쿠폰_05.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 다운로드</a>
+        </div>
       </div>
     </article>
 
     <article class="card">
       <div class="shot"><img src="./coupon06.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 6번 정리 한 번 패스"></div>
       <div class="meta">
-        <div class="name"><b>6. 정리 한 번 패스</b><small>쿠폰06_정리한번패스.png</small></div>
-        <a class="save" href="./coupon06.png" download="쿠폰06_정리한번패스.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+        <div class="name"><b>6. 정리 한 번 패스</b><small>오리고미_산타쿠폰_06.png</small></div>
+        <div class="actions">
+          <button type="button" class="save share" data-src="./coupon06.png" data-file="오리고미_산타쿠폰_06.png" data-title="오리고미 산타쿠폰 6. 정리 한 번 패스" data-alt="산타쿠폰 6번 정리 한 번 패스"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사진앱 저장 · 카톡 공유</button>
+          <a class="dl" href="./coupon06.png" download="오리고미_산타쿠폰_06.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 다운로드</a>
+        </div>
       </div>
     </article>
 
     <article class="card">
       <div class="shot"><img src="./coupon07.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 7번 아이스크림·음료"></div>
       <div class="meta">
-        <div class="name"><b>7. 아이스크림·음료</b><small>쿠폰07_아이스크림음료.png</small></div>
-        <a class="save" href="./coupon07.png" download="쿠폰07_아이스크림음료.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+        <div class="name"><b>7. 아이스크림·음료</b><small>오리고미_산타쿠폰_07.png</small></div>
+        <div class="actions">
+          <button type="button" class="save share" data-src="./coupon07.png" data-file="오리고미_산타쿠폰_07.png" data-title="오리고미 산타쿠폰 7. 아이스크림·음료" data-alt="산타쿠폰 7번 아이스크림·음료"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사진앱 저장 · 카톡 공유</button>
+          <a class="dl" href="./coupon07.png" download="오리고미_산타쿠폰_07.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 다운로드</a>
+        </div>
       </div>
     </article>
 
     <article class="card">
       <div class="shot"><img src="./coupon08.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 8번 그림책 2권 더 읽기"></div>
       <div class="meta">
-        <div class="name"><b>8. 그림책 2권 더 읽기</b><small>쿠폰08_그림책2권더읽기.png</small></div>
-        <a class="save" href="./coupon08.png" download="쿠폰08_그림책2권더읽기.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+        <div class="name"><b>8. 그림책 2권 더 읽기</b><small>오리고미_산타쿠폰_08.png</small></div>
+        <div class="actions">
+          <button type="button" class="save share" data-src="./coupon08.png" data-file="오리고미_산타쿠폰_08.png" data-title="오리고미 산타쿠폰 8. 그림책 2권 더 읽기" data-alt="산타쿠폰 8번 그림책 2권 더 읽기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사진앱 저장 · 카톡 공유</button>
+          <a class="dl" href="./coupon08.png" download="오리고미_산타쿠폰_08.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 다운로드</a>
+        </div>
       </div>
     </article>
 
     <article class="card">
       <div class="shot"><img src="./coupon09.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 9번 키즈카페·놀이터 나들이"></div>
       <div class="meta">
-        <div class="name"><b>9. 키즈카페·놀이터 나들이</b><small>쿠폰09_키즈카페놀이터나들이.png</small></div>
-        <a class="save" href="./coupon09.png" download="쿠폰09_키즈카페놀이터나들이.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+        <div class="name"><b>9. 키즈카페·놀이터 나들이</b><small>오리고미_산타쿠폰_09.png</small></div>
+        <div class="actions">
+          <button type="button" class="save share" data-src="./coupon09.png" data-file="오리고미_산타쿠폰_09.png" data-title="오리고미 산타쿠폰 9. 키즈카페·놀이터 나들이" data-alt="산타쿠폰 9번 키즈카페·놀이터 나들이"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사진앱 저장 · 카톡 공유</button>
+          <a class="dl" href="./coupon09.png" download="오리고미_산타쿠폰_09.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 다운로드</a>
+        </div>
       </div>
     </article>
 
     <article class="card">
       <div class="shot"><img src="./coupon10.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 10번 소원 하나 들어주기"></div>
       <div class="meta">
-        <div class="name"><b>10. 소원 하나 들어주기</b><small>쿠폰10_소원하나.png</small></div>
-        <a class="save" href="./coupon10.png" download="쿠폰10_소원하나.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+        <div class="name"><b>10. 소원 하나 들어주기</b><small>오리고미_산타쿠폰_10.png</small></div>
+        <div class="actions">
+          <button type="button" class="save share" data-src="./coupon10.png" data-file="오리고미_산타쿠폰_10.png" data-title="오리고미 산타쿠폰 10. 소원 하나 들어주기" data-alt="산타쿠폰 10번 소원 하나 들어주기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사진앱 저장 · 카톡 공유</button>
+          <a class="dl" href="./coupon10.png" download="오리고미_산타쿠폰_10.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 다운로드</a>
+        </div>
       </div>
     </article>
 
     <article class="card">
       <div class="shot"><img src="./coupon11.png" width="1080" height="1350" loading="lazy" alt="우리집에서 직접 쓰는 빈 산타쿠폰"></div>
       <div class="meta">
-        <div class="name"><b>11. 우리집 산타쿠폰 (빈 쿠폰)</b><small>쿠폰11_우리집산타쿠폰.png</small></div>
-        <a class="save" href="./coupon11.png" download="쿠폰11_우리집산타쿠폰.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+        <div class="name"><b>11. 우리집 산타쿠폰 (빈 쿠폰)</b><small>오리고미_산타쿠폰_11.png</small></div>
+        <div class="actions">
+          <button type="button" class="save share" data-src="./coupon11.png" data-file="오리고미_산타쿠폰_11.png" data-title="오리고미 산타쿠폰 11. 우리집 산타쿠폰 (빈 쿠폰)" data-alt="우리집에서 직접 쓰는 빈 산타쿠폰"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>사진앱 저장 · 카톡 공유</button>
+          <a class="dl" href="./coupon11.png" download="오리고미_산타쿠폰_11.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 다운로드</a>
+        </div>
       </div>
     </article>
 
   </main>
 
   <p class="note">마음에 드는 쿠폰만 골라서 보내도 좋아요. 인쇄용 종이 도안은 블로그에서 받을 수 있어요.</p>
-
-  <!-- QR 코드 자리: GitHub Pages 배포 확정 후 QR 카드 이미지(mobile_qr_card.png)를 여기에 넣습니다. -->
 
   <footer>
     <p class="from">오리고미 스튜디오 · 만들기 도안 이야기</p>
@@ -216,5 +303,210 @@
   </footer>
 
 </div>
+
+<!-- 풀스크린 이미지 뷰어: 공유 API를 쓸 수 없는 인앱 브라우저/구형 기기에서 길게 눌러 저장하도록 안내 -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
+  <div class="viewer-bar">
+    <strong id="viewerTitle">오리고미 산타쿠폰</strong>
+    <button type="button" class="viewer-close" id="viewerClose" aria-label="닫기">✕ 닫기</button>
+  </div>
+  <div class="viewer-hint" id="viewerHint">👇 쿠폰을 <b>길게 눌러</b> <b>‘사진에 저장’</b>을 선택하세요</div>
+  <div class="viewer-stage" id="viewerStage"><img id="viewerImg" src="" alt=""></div>
+  <div class="viewer-actions">
+    <a id="viewerDl" href="#" download>⬇ 이미지 다운로드</a>
+    <button type="button" id="viewerClose2">닫기</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (ua.indexOf('Mac') !== -1 && 'ontouchend' in document);
+  var isAndroid = /Android/i.test(ua);
+
+  // 이미지 blob 캐시: 버튼을 누르기 전(터치 시작·마우스 올림)에 미리 받아 두어
+  // 아이폰 사파리에서도 사용자 동작(제스처) 안에서 바로 navigator.share 를 호출한다.
+  var blobs = {};
+  var pending = {};
+
+  function prefetch(src){
+    if (blobs[src]) return Promise.resolve(blobs[src]);
+    if (pending[src]) return pending[src];
+    pending[src] = fetch(src, {cache:'force-cache'}).then(function(res){
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.blob();
+    }).then(function(blob){
+      blobs[src] = blob;
+      delete pending[src];
+      return blob;
+    }).catch(function(err){
+      delete pending[src];
+      throw err;
+    });
+    return pending[src];
+  }
+  function prefetchQuiet(src){ prefetch(src).catch(function(){}); }
+
+  function makeFile(blob, name){
+    try {
+      return new File([blob], name, {type:'image/png'});
+    } catch (e) {
+      try { blob.name = name; } catch (e2) {}
+      return blob;
+    }
+  }
+
+  function canShareFile(file){
+    if (!navigator.share || !navigator.canShare) return false;
+    try { return !!navigator.canShare({files:[file]}); } catch (e) { return false; }
+  }
+
+  function isCancel(err){
+    if (!err) return false;
+    var n = err.name || '';
+    var m = (err.message || '').toLowerCase();
+    return n === 'AbortError' || m.indexOf('cancel') !== -1 || m.indexOf('dismiss') !== -1;
+  }
+
+  function shareOrViewer(file, src, title, alt, fname){
+    if (!canShareFile(file)) { openViewer(src, title, alt, fname); return; }
+    var result;
+    try {
+      result = navigator.share({files:[file], title:title});
+    } catch (err) {
+      if (!isCancel(err)) openViewer(src, title, alt, fname);
+      return;
+    }
+    if (result && typeof result.then === 'function') {
+      result.then(function(){
+        // 공유 완료 (이미지 저장 / 카톡 전송 등)
+      }, function(err){
+        // 사용자가 공유창을 닫은 경우(AbortError)는 조용히 무시
+        if (isCancel(err)) return;
+        // 그 밖의 실패(제스처 만료·권한 등)는 이미지 뷰어로 안내
+        openViewer(src, title, alt, fname);
+      });
+    }
+  }
+
+  function handleShareClick(btn){
+    var src = btn.getAttribute('data-src');
+    var fname = btn.getAttribute('data-file') || '오리고미_산타쿠폰.png';
+    var title = btn.getAttribute('data-title') || '오리고미 산타쿠폰';
+    var alt = btn.getAttribute('data-alt') || title;
+
+    // 1) blob 이 이미 준비돼 있으면 클릭 이벤트 안에서 즉시 공유 호출
+    if (blobs[src]) {
+      shareOrViewer(makeFile(blobs[src], fname), src, title, alt, fname);
+      return;
+    }
+
+    // 2) 공유 API 자체가 없는 브라우저(일부 인앱·데스크톱)는 기다리지 않고 바로 뷰어로
+    if (!(navigator.share && navigator.canShare)) {
+      openViewer(src, title, alt, fname);
+      return;
+    }
+
+    // 3) 아직 blob 이 없으면 받은 뒤 공유 시도 (실패·제스처 만료 시 뷰어로)
+    btn.disabled = true;
+    prefetch(src).then(function(blob){
+      btn.disabled = false;
+      shareOrViewer(makeFile(blob, fname), src, title, alt, fname);
+    }).catch(function(){
+      btn.disabled = false;
+      openViewer(src, title, alt, fname);
+    });
+  }
+
+  // 버튼 목록 연결
+  var buttons = document.querySelectorAll('button.share');
+  for (var i = 0; i < buttons.length; i++) {
+    (function(btn){
+      var src = btn.getAttribute('data-src');
+      btn.addEventListener('click', function(){ handleShareClick(btn); });
+      // 터치 시작·호버·포커스 시 미리 받아 두기
+      ['pointerdown','touchstart','mouseenter','focus'].forEach(function(evt){
+        btn.addEventListener(evt, function(){ prefetchQuiet(src); }, {passive:true});
+      });
+      // 카드 이미지를 누르는 경우에도 미리 받아 두기
+      var card = btn.closest ? btn.closest('.card') : null;
+      if (card) {
+        card.addEventListener('touchstart', function(){ prefetchQuiet(src); }, {passive:true});
+      }
+    })(buttons[i]);
+  }
+
+  // ---- 풀스크린 이미지 뷰어 ----
+  var viewer = document.getElementById('viewer');
+  var viewerImg = document.getElementById('viewerImg');
+  var viewerTitle = document.getElementById('viewerTitle');
+  var viewerHint = document.getElementById('viewerHint');
+  var viewerDl = document.getElementById('viewerDl');
+  var viewerClose = document.getElementById('viewerClose');
+  var viewerClose2 = document.getElementById('viewerClose2');
+  var viewerStage = document.getElementById('viewerStage');
+  var lastFocus = null;
+  var savedScrollY = 0;
+
+  // 기기에 맞는 안내 문구
+  if (isIOS) {
+    viewerHint.innerHTML = '👇 쿠폰을 <b>길게 눌러</b> <b>‘사진에 저장’</b>을 선택하세요.<br>(또는 아래 <b>이미지 다운로드</b>)';
+  } else if (isAndroid) {
+    viewerHint.innerHTML = '👇 쿠폰을 <b>길게 눌러</b> <b>‘이미지 저장’</b> / <b>‘사진에 저장’</b>을 선택하거나<br>아래 <b>이미지 다운로드</b>를 누르세요';
+  } else {
+    viewerHint.innerHTML = '👇 쿠폰을 <b>길게 눌러</b> <b>‘사진에 저장’</b>(아이폰) 또는 <b>‘이미지 저장’</b>(안드로이드)을 선택하세요';
+  }
+
+  function lockScroll(){
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = (-savedScrollY) + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
+  function unlockScroll(){
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    window.scrollTo(0, savedScrollY);
+  }
+
+  function openViewer(src, title, alt, fname){
+    lastFocus = document.activeElement;
+    viewerImg.src = src;
+    viewerImg.alt = alt || title || '오리고미 산타쿠폰';
+    viewerTitle.textContent = title || '오리고미 산타쿠폰';
+    viewerDl.href = src;
+    viewerDl.setAttribute('download', fname || '오리고미_산타쿠폰.png');
+    viewer.hidden = false;
+    lockScroll();
+    try { viewerClose.focus({preventScroll:true}); } catch (e) { try { viewerClose.focus(); } catch (e2) {} }
+  }
+
+  function closeViewer(){
+    if (viewer.hidden) return;
+    viewer.hidden = true;
+    unlockScroll();
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      try { lastFocus.focus({preventScroll:true}); } catch (e) { try { lastFocus.focus(); } catch (e2) {} }
+    }
+  }
+
+  viewerClose.addEventListener('click', closeViewer);
+  viewerClose2.addEventListener('click', closeViewer);
+  // 이미지 바깥 어두운 영역을 탭하면 닫기
+  viewerStage.addEventListener('click', function(e){
+    if (e.target === viewerStage) closeViewer();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !viewer.hidden) closeViewer();
+  });
+})();
+</script>
 </body>
 </html>
