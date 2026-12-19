@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF3E4">
+<title>오리고미 크리스마스 산타쿠폰</title>
+<meta name="description" content="산타 할아버지가 보낸 모바일 쿠폰 11장. 길게 눌러 사진에 저장하고, 카카오톡으로 아이에게 보내 보세요.">
+<style>
+  :root{
+    --cream:#FBF3E4; --paper:#FFFBF3; --line:#E8D7BF; --ink:#5A3E2E; --ink-soft:#8B6E5B;
+    --accent:#E9695E; --gold:#F0BE4E; --green:#69B97E;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    background-image:radial-gradient(#EEDFC6 1.6px, transparent 1.7px);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-serif;
+    line-height:1.55;
+    word-break:keep-all;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:22px 16px calc(34px + env(safe-area-inset-bottom))}
+  header.hero{text-align:center;padding:10px 4px 6px}
+  .brand{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#FFF6E2;border:2px solid var(--line);border-radius:999px;
+    padding:5px 14px;font-size:13px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;
+  }
+  h1{
+    font-size:clamp(26px, 7.6vw, 34px);line-height:1.25;margin:14px 0 8px;letter-spacing:-.01em;
+    color:#4B3326;
+  }
+  h1 .santa{color:#D9534A}
+  .lead{margin:0 auto;font-size:15.5px;color:var(--ink-soft);max-width:420px}
+  .steps{
+    background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);
+    padding:16px 16px 12px;margin:20px 0 26px;box-shadow:0 4px 0 #EFE2CD;
+  }
+  .steps h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px;color:#4B3326}
+  .steps h2 .ticketmark{font-size:18px}
+  ol.step{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  ol.step li{display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:600}
+  ol.step .num{
+    flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:#FFE7B8;border:2px solid #E7BE72;color:#7A5311;font-weight:800;font-size:14px;
+  }
+  ol.step li:nth-child(2) .num{background:#FFD9D4;border-color:#EBA69C;color:#8F372E}
+  ol.step li:nth-child(3) .num{background:#D9F0DC;border-color:#96C8A0;color:#2F5F3C}
+  .tip{
+    margin:12px 0 2px;padding:10px 12px;border-radius:14px;background:#FFF2D9;border:1.5px dashed #E5BE77;
+    font-size:13.5px;color:#7B5A20;font-weight:600;
+  }
+  .sect-title{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 12px}
+  .sect-title h2{font-size:18px;margin:0;letter-spacing:-.01em}
+  .sect-title span{font-size:12.5px;color:var(--ink-soft)}
+  .grid{display:grid;gap:22px}
+  .card{
+    background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);
+    padding:12px 12px 14px;box-shadow:0 5px 0 #EFE2CD;
+  }
+  .shot{border-radius:14px;overflow:hidden;background:#fff;border:1.5px solid #F0E4D1}
+  .shot img{display:block;width:100%;height:auto;aspect-ratio:4/5}
+  .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding:0 2px}
+  .name{min-width:0}
+  .name b{display:block;font-size:15.5px;letter-spacing:-.01em;color:#4B3326}
+  .name small{display:block;font-size:12px;color:var(--ink-soft);overflow-wrap:anywhere}
+  .save{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    background:#E9695E;color:#FFFDF8;font-weight:800;font-size:14px;
+    border-radius:999px;padding:10px 16px;border:2px solid #B94B42;box-shadow:0 3px 0 #B94B42;
+    transition:transform .06s ease;
+  }
+  .save:active{transform:translateY(2px);box-shadow:0 1px 0 #B94B42}
+  .save svg{width:16px;height:16px;flex:0 0 auto}
+  .note{margin:18px 4px 0;font-size:12.5px;color:var(--ink-soft);text-align:center}
+  footer{margin-top:26px;padding:18px 12px 4px;text-align:center;border-top:2px dashed var(--line)}
+  footer .from{font-size:13px;color:var(--ink-soft);margin:0 0 4px}
+  footer a.blog{
+    display:inline-block;text-decoration:none;color:#4B3326;font-weight:800;font-size:15px;
+    background:#FFEFC9;border:2px solid #E7C477;border-radius:999px;padding:8px 18px;
+  }
+  footer .copy{margin:12px 0 0;font-size:11.5px;color:#A8907C}
+  @media (prefers-reduced-motion: no-preference){
+    .card{transition:transform .18s ease}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="brand">🎄 오리고미 스튜디오 · origomi_studio</span>
+    <h1><span class="santa">오리고미 크리스마스</span><br>산타쿠폰</h1>
+    <p class="lead">산타 할아버지가 보낸 모바일 쿠폰 11장!<br>마음에 드는 쿠폰을 골라 아이에게 선물해 보세요.</p>
+  </header>
+
+  <section class="steps" aria-label="사용 방법">
+    <h2><span class="ticketmark">🎟️</span> 이렇게 사용해요</h2>
+    <ol class="step">
+      <li><span class="num">1</span><span>아래 쿠폰을 길게 눌러 <b>사진에 저장</b>해요</span></li>
+      <li><span class="num">2</span><span><b>카카오톡</b>으로 아이에게 보내요</span></li>
+      <li><span class="num">3</span><span>쓰고 싶을 때 아이에게 <b>이 이미지를 보여 주세요</b></span></li>
+    </ol>
+    <p class="tip">📱 아이폰에서는 쿠폰 이미지를 <b>길게 눌러 ‘사진에 저장’</b>을 탭하세요. PC·안드로이드는 <b>이미지 저장</b> 버튼을 누르면 내려받을 수 있어요.</p>
+  </section>
+
+  <div class="sect-title">
+    <h2>산타쿠폰 11장</h2>
+    <span>4:5 · 1080×1350</span>
+  </div>
+
+  <main class="grid">
+
+    <article class="card">
+      <div class="shot"><img src="./coupon01.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 1번 게임하기 30분"></div>
+      <div class="meta">
+        <div class="name"><b>1. 게임하기 30분</b><small>쿠폰01_게임하기30분.png</small></div>
+        <a class="save" href="./coupon01.png" download="쿠폰01_게임하기30분.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="./coupon02.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 2번 아빠랑 신나게 놀기"></div>
+      <div class="meta">
+        <div class="name"><b>2. 아빠랑 신나게 놀기</b><small>쿠폰02_아빠랑신나게놀기.png</small></div>
+        <a class="save" href="./coupon02.png" download="쿠폰02_아빠랑신나게놀기.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="./coupon03.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 3번 과자 먹기"></div>
+      <div class="meta">
+        <div class="name"><b>3. 과자 먹기</b><small>쿠폰03_과자먹기.png</small></div>
+        <a class="save" href="./coupon03.png" download="쿠폰03_과자먹기.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="./coupon04.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 4번 엄마랑 간식 만들기"></div>
+      <div class="meta">
+        <div class="name"><b>4. 엄마랑 간식 만들기</b><small>쿠폰04_엄마랑간식만들기.png</small></div>
+        <a class="save" href="./coupon04.png" download="쿠폰04_엄마랑간식만들기.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="./coupon05.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 5번 30분 늦게 자기"></div>
+      <div class="meta">
+        <div class="name"><b>5. 30분 늦게 자기</b><small>쿠폰05_30분늦게자기.png</small></div>
+        <a class="save" href="./coupon05.png" download="쿠폰05_30분늦게자기.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="./coupon06.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 6번 정리 한 번 패스"></div>
+      <div class="meta">
+        <div class="name"><b>6. 정리 한 번 패스</b><small>쿠폰06_정리한번패스.png</small></div>
+        <a class="save" href="./coupon06.png" download="쿠폰06_정리한번패스.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="./coupon07.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 7번 아이스크림·음료"></div>
+      <div class="meta">
+        <div class="name"><b>7. 아이스크림·음료</b><small>쿠폰07_아이스크림음료.png</small></div>
+        <a class="save" href="./coupon07.png" download="쿠폰07_아이스크림음료.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="./coupon08.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 8번 그림책 2권 더 읽기"></div>
+      <div class="meta">
+        <div class="name"><b>8. 그림책 2권 더 읽기</b><small>쿠폰08_그림책2권더읽기.png</small></div>
+        <a class="save" href="./coupon08.png" download="쿠폰08_그림책2권더읽기.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="./coupon09.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 9번 키즈카페·놀이터 나들이"></div>
+      <div class="meta">
+        <div class="name"><b>9. 키즈카페·놀이터 나들이</b><small>쿠폰09_키즈카페놀이터나들이.png</small></div>
+        <a class="save" href="./coupon09.png" download="쿠폰09_키즈카페놀이터나들이.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="./coupon10.png" width="1080" height="1350" loading="lazy" alt="산타쿠폰 10번 소원 하나 들어주기"></div>
+      <div class="meta">
+        <div class="name"><b>10. 소원 하나 들어주기</b><small>쿠폰10_소원하나.png</small></div>
+        <a class="save" href="./coupon10.png" download="쿠폰10_소원하나.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><img src="./coupon11.png" width="1080" height="1350" loading="lazy" alt="우리집에서 직접 쓰는 빈 산타쿠폰"></div>
+      <div class="meta">
+        <div class="name"><b>11. 우리집 산타쿠폰 (빈 쿠폰)</b><small>쿠폰11_우리집산타쿠폰.png</small></div>
+        <a class="save" href="./coupon11.png" download="쿠폰11_우리집산타쿠폰.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>이미지 저장</a>
+      </div>
+    </article>
+
+  </main>
+
+  <p class="note">마음에 드는 쿠폰만 골라서 보내도 좋아요. 인쇄용 종이 도안은 블로그에서 받을 수 있어요.</p>
+
+  <!-- QR 코드 자리: GitHub Pages 배포 확정 후 QR 카드 이미지(mobile_qr_card.png)를 여기에 넣습니다. -->
+
+  <footer>
+    <p class="from">오리고미 스튜디오 · 만들기 도안 이야기</p>
+    <a class="blog" href="https://blog.naver.com/origomi_studio" target="_blank" rel="noopener">blog.naver.com/origomi_studio</a>
+    <p class="copy">© 오리고미 스튜디오 · origomi_studio</p>
+  </footer>
+
+</div>
+</body>
+</html>
